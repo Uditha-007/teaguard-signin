@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeaGuard — Enterprise Sign In</title>
+  
+  <!-- SEO & Accessibility Meta -->
+  <meta name="description" content="TeaGuard Disease Management System sign-in page. Protect your tea estate with AI-powered disease detection and real-time monitoring.">
+  
+  <!-- Google Fonts: Poppins (700) & Inter (400, 500, 600, 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page-container">
+    <div class="split-screen-card">
+      
+      <!-- LEFT PANEL: Dark Green Card Base (#1B5E20) -->
+      <section class="left-panel" aria-label="TeaGuard Platform Highlights">
+        <!-- Abstract Layered Circles Background -->
+        <div class="circle-bg circle-1"></div>
+        <div class="circle-bg circle-2"></div>
+        <div class="circle-bg circle-3"></div>
+        
+        <div class="left-panel-content">
+          <!-- Header Branding -->
+          <div class="brand-header">
+            <div class="logo-icon-wrap">
+              <i data-lucide="leaf" class="logo-icon"></i>
+            </div>
+            <div class="brand-text">
+              <h2 class="brand-title">TeaGuard</h2>
+              <p class="brand-subtitle">Disease Management System</p>
+            </div>
+          </div>
+          
+          <!-- Enterprise Platform Pill -->
+          <div class="pill-enterprise">
+            <span class="pulse-dot"></span>
+            <span>Enterprise Platform v2.1</span>
+          </div>
+          
+          <!-- Main Headline & Description -->
+          <div class="hero-text-block">
+            <h1 class="left-hero-title">Protect Your<br>Tea Estate</h1>
+            <p class="left-hero-desc">
+              AI-powered disease detection, real-time monitoring, and expert treatment guidance — from field to dashboard.
+            </p>
+          </div>
+          
+          <!-- KPI Cards Grid -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-value">4,800+</div>
+              <div class="kpi-label">Bushes<br>Monitored</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value">98.2%</div>
+              <div class="kpi-label">AI Accuracy</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value">24/7</div>
+              <div class="kpi-label">Live Monitoring</div>
+            </div>
+          </div>
+          
+          <!-- Bottom Left Compliance Pills -->
+          <div class="compliance-row">
+            <div class="compliance-pill">
+              <i data-lucide="lock" class="compliance-icon"></i>
+              <span>WCAG AA</span>
+            </div>
+            <div class="compliance-pill">
+              <i data-lucide="globe" class="compliance-icon"></i>
+              <span>ISO 27001</span>
+            </div>
+            <div class="compliance-pill">
+              <i data-lucide="cloud" class="compliance-icon"></i>
+              <span>Cloud Hosted</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: Dark-Themed Form Surface -->
+      <section class="right-panel" aria-label="User Sign In Form">
+        <div class="form-wrapper">
+          
+          <!-- Form Header -->
+          <div class="form-header">
+            <h1 class="welcome-title">Welcome back</h1>
+            <p class="welcome-subtitle">Sign in to access your TeaGuard dashboard</p>
+          </div>
+          
+          <!-- Demo Role Selection Section -->
+          <div class="role-selector-card">
+            <div class="role-header-badge">
+              <i data-lucide="shield" class="badge-icon"></i>
+              <span>DEMO — SELECT YOUR ROLE</span>
+            </div>
+            <div class="role-pills-grid" id="rolePillsGrid">
+              <button type="button" class="role-pill active" data-role="admin" data-email="kamal@highlandestate.lk">
+                <i data-lucide="user" class="pill-icon"></i>
+                <span>Administrator</span>
+              </button>
+              <button type="button" class="role-pill" data-role="field-worker" data-email="nimal@highlandestate.lk">
+                <i data-lucide="wheat" class="pill-icon"></i>
+                <span>Field Worker</span>
+              </button>
+              <button type="button" class="role-pill" data-role="supervisor" data-email="sunil@highlandestate.lk">
+                <i data-lucide="eye" class="pill-icon"></i>
+                <span>Supervisor</span>
+              </button>
+              <button type="button" class="role-pill" data-role="estate-manager" data-email="bandara@highlandestate.lk">
+                <i data-lucide="building" class="pill-icon"></i>
+                <span>Estate Manager</span>
+              </button>
+              <button type="button" class="role-pill" data-role="agronomist" data-email="dr.silva@highlandestate.lk">
+                <i data-lucide="flask-conical" class="pill-icon"></i>
+                <span>Agronomist</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sign In Form -->
+          <form id="signInForm" class="sign-in-form" novalidate>
+            <!-- Email Input Field -->
+            <div class="form-group">
+              <label for="emailInput" class="form-label">
+                Email address <span class="required-star">*</span>
+              </label>
+              <div class="input-field-wrap">
+                <i data-lucide="mail" class="input-icon-left"></i>
+                <input 
+                  type="email" 
+                  id="emailInput" 
+                  class="form-input" 
+                  placeholder="kamal@highlandestate.lk"
+                  value="kamal@highlandestate.lk"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Password Input Field -->
+            <div class="form-group">
+              <label for="passwordInput" class="form-label">
+                Password <span class="required-star">*</span>
+              </label>
+              <div class="input-field-wrap">
+                <i data-lucide="lock" class="input-icon-left"></i>
+                <input 
+                  type="password" 
+                  id="passwordInput" 
+                  class="form-input" 
+                  placeholder="••••••••"
+                  value="••••••••"
+                  required
+                />
+                <button type="button" class="password-toggle-btn" id="togglePassword" aria-label="Toggle password visibility">
+                  <i data-lucide="eye" id="eyeIcon"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="form-options">
+              <label class="remember-me-label">
+                <input type="checkbox" id="rememberMe" class="custom-checkbox" checked />
+                <span class="checkbox-custom-ui"></span>
+                <span class="remember-text">Remember me</span>
+              </label>
+              <a href="#forgot-password" class="forgot-link">Forgot password?</a>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-primary-signin">
+              <span class="btn-text">Sign in to TeaGuard</span>
+              <div class="btn-spinner hidden"></div>
+            </button>
+          </form>
+
+          <!-- Right Panel Footer -->
+          <div class="right-panel-footer">
+            <p class="secured-text">Secured by TeaGuard</p>
+          </div>
+
+        </div>
+        
+        <!-- Bottom Floating Help Button -->
+        <button type="button" class="floating-help-btn" aria-label="Help and Support" title="Help & Support">
+          <i data-lucide="help-circle"></i>
+        </button>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Interactive Script -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

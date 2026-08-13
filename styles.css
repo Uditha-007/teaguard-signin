@@ -1,0 +1,761 @@
+/* ==========================================================================
+   TEAGUARD SHARED DESIGN SYSTEM & SIGN-IN SCREEN STYLES
+   Strictly following 8-point spacing, Poppins/Inter typography, and color tokens.
+   ========================================================================== */
+
+/* 1. DESIGN SYSTEM TOKENS */
+:root {
+  /* Typography */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  /* Color Palette */
+  --primary-green: #2E7D32;
+  --dark-green: #1B5E20;
+  --light-green: #E8F5E9;
+  --accent-green: #66BB6A;
+  
+  --bg-dark-outer: #0F1210;
+  --surface-dark-right: #171B18;
+  --surface-left-base: #1B5E20;
+  
+  --input-bg: #1C221E;
+  --input-border: #2B362E;
+  --input-focus-border: #2E7D32;
+  
+  --text-primary: #FFFFFF;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --text-green-light: #A5D6A7;
+  --text-green-subtle: #C8E6C9;
+  --text-green-accent: #4CAF50;
+  
+  --danger-color: #EF4444;
+
+  /* Spacing System (8-point scale) */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* Border Radii */
+  --radius-inputs: 12px;
+  --radius-buttons: 12px;
+  --radius-cards: 16px;
+  --radius-pills: 999px;
+  
+  /* Shadows & Glassmorphism */
+  --glass-kpi-bg: rgba(14, 48, 17, 0.65);
+  --glass-kpi-border: rgba(255, 255, 255, 0.1);
+  --glass-role-bg: rgba(27, 94, 32, 0.15);
+  --glass-role-border: rgba(46, 125, 50, 0.35);
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* 2. BASE & RESET */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-body);
+  background-color: var(--bg-dark-outer);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100vw;
+  padding: 0;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* 3. LAYOUT CONTAINER & SPLIT-SCREEN CARD */
+.page-container {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.split-screen-card {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  width: 100vw;
+  min-height: 100vh;
+  background-color: var(--surface-dark-right);
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+  border: none;
+}
+
+/* 4. LEFT PANEL (Dark Green #1B5E20 Base) */
+.left-panel {
+  position: relative;
+  background-color: var(--surface-left-base);
+  padding: var(--space-48) var(--space-48);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Organic Background Decorative Circles */
+.circle-bg {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(13, 44, 15, 0.45);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.circle-1 {
+  width: 480px;
+  height: 480px;
+  top: -120px;
+  right: -100px;
+}
+
+.circle-2 {
+  width: 380px;
+  height: 380px;
+  bottom: 80px;
+  right: -60px;
+  background: rgba(10, 36, 12, 0.55);
+}
+
+.circle-3 {
+  width: 260px;
+  height: 260px;
+  bottom: -60px;
+  left: 20px;
+  background: rgba(18, 62, 21, 0.4);
+}
+
+.left-panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  height: 100%;
+  justify-content: space-between;
+}
+
+/* Header Branding */
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.logo-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.2;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-green-light);
+  margin-top: 2px;
+}
+
+/* Enterprise Platform Pill */
+.pill-enterprise {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+  background: rgba(13, 44, 15, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-pills);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-green-subtle);
+  width: fit-content;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-green);
+  box-shadow: 0 0 10px var(--accent-green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(102, 187, 106, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(102, 187, 106, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(102, 187, 106, 0); }
+}
+
+/* Main Hero Headline & Description */
+.hero-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.left-hero-title {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.left-hero-desc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-green-subtle);
+  max-width: 480px;
+}
+
+/* KPI Cards Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-16);
+}
+
+.kpi-card {
+  background: var(--glass-kpi-bg);
+  border: 1px solid var(--glass-kpi-border);
+  border-radius: var(--radius-cards);
+  padding: var(--space-20) var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.kpi-value {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.kpi-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-green-light);
+  line-height: 1.35;
+}
+
+/* Compliance Pills Row */
+.compliance-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  flex-wrap: wrap;
+}
+
+.compliance-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+  background: rgba(13, 44, 15, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-pills);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-green-light);
+}
+
+.compliance-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-green);
+  stroke-width: 2.2;
+}
+
+/* 5. RIGHT PANEL (Dark-Themed Form Surface) */
+.right-panel {
+  position: relative;
+  background-color: var(--surface-dark-right);
+  padding: var(--space-48) var(--space-48);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-wrapper {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* Form Header */
+.form-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.welcome-title {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.welcome-subtitle {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Role Selector Container */
+.role-selector-card {
+  background: var(--glass-role-bg);
+  border: 1px solid var(--glass-role-border);
+  border-radius: var(--radius-cards);
+  padding: var(--space-16) var(--space-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.role-header-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-green-accent);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2;
+}
+
+.role-pills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+  height: 40px;
+  border-radius: var(--radius-pills);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.role-pill .pill-icon {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2;
+  opacity: 0.8;
+}
+
+.role-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.role-pill.active {
+  background-color: var(--primary-green);
+  border-color: var(--accent-green);
+  color: var(--text-primary);
+  box-shadow: 0 0 12px rgba(46, 125, 50, 0.4);
+}
+
+.role-pill.active .pill-icon {
+  opacity: 1;
+}
+
+/* Sign In Form Controls */
+.sign-in-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.form-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.required-star {
+  color: var(--danger-color);
+  margin-left: 2px;
+}
+
+.input-field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-icon-left {
+  position: absolute;
+  left: 16px;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.form-input {
+  width: 100%;
+  height: 48px;
+  border-radius: var(--radius-inputs);
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  padding: 0 44px 0 44px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-input:focus {
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.25);
+}
+
+.form-input:focus + .input-icon-left,
+.input-field-wrap:focus-within .input-icon-left {
+  color: var(--text-green-light);
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.password-toggle-btn:hover {
+  color: var(--text-primary);
+}
+
+.password-toggle-btn i {
+  width: 18px;
+  height: 18px;
+}
+
+/* Checkbox & Links */
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-4);
+}
+
+.remember-me-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  cursor: pointer;
+  user-select: none;
+}
+
+.custom-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-custom-ui {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.custom-checkbox:checked + .checkbox-custom-ui {
+  background-color: var(--primary-green);
+  border-color: var(--primary-green);
+}
+
+.custom-checkbox:checked + .checkbox-custom-ui::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.remember-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.forgot-link {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-green-accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.forgot-link:hover {
+  color: var(--accent-green);
+  text-decoration: underline;
+}
+
+/* Primary Button */
+.btn-primary-signin {
+  width: 100%;
+  height: 48px;
+  border-radius: var(--radius-buttons);
+  background-color: var(--primary-green);
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  margin-top: var(--space-8);
+}
+
+.btn-primary-signin:hover {
+  background-color: var(--dark-green);
+  box-shadow: 0 4px 16px rgba(46, 125, 50, 0.35);
+}
+
+.btn-primary-signin:active {
+  transform: scale(0.99);
+}
+
+.btn-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--text-primary);
+  animation: spin 0.8s linear infinite;
+}
+
+.btn-spinner.hidden {
+  display: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Right Panel Footer & Secured Text */
+.right-panel-footer {
+  margin-top: var(--space-32);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.secured-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+}
+
+/* Floating Help Button */
+.floating-help-btn {
+  position: absolute;
+  bottom: var(--space-24);
+  right: var(--space-24);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.floating-help-btn i {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+.floating-help-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* 6. RESPONSIVE BREAKPOINTS (Desktop 1440px, Tablet 768px, Mobile 390px) */
+@media (max-width: 1024px) {
+  .split-screen-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .left-panel {
+    padding: var(--space-32);
+  }
+
+  .right-panel {
+    padding: var(--space-32);
+  }
+
+  .hero-text-block {
+    gap: var(--space-12);
+  }
+
+  .left-hero-title {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 0;
+  }
+
+  .left-panel {
+    padding: var(--space-24);
+  }
+
+  .right-panel {
+    padding: var(--space-24);
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compliance-row {
+    justify-content: flex-start;
+  }
+
+  .form-wrapper {
+    gap: var(--space-16);
+  }
+
+  .welcome-title {
+    font-size: 28px;
+  }
+}
